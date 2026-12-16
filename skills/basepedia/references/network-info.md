@@ -21,7 +21,7 @@ const client = createPublicClient({
 });
 ```
 
-For Base Sepolia, use `sepolia` from `viem/chains` and `https://sepolia.base.org`. Keep provider keys server-side; never expose them in a browser bundle.
+For Base Sepolia, use `baseSepolia` from `viem/chains` and `https://sepolia.base.org`. Keep provider keys server-side; never expose them in a browser bundle.
 
 ## Wallet and explorer configuration
 

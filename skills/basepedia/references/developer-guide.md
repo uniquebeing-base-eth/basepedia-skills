@@ -56,3 +56,13 @@ An explorer listing proves neither contract safety nor verified source code. Rec
 ## Account abstraction and sponsorship
 
 Account abstraction, smart accounts, and sponsorship products change quickly. Start from the [Base docs index](https://docs.base.org/llms.txt), the [Base skills repository](https://github.com/base/skills), and official wallet/provider documentation. Verify supported chains, paymaster policy, SDK versions, and sponsorship limits before implementing; do not assume a provider's Ethereum Mainnet support includes Base.
+
+## Other setup surfaces
+
+- **thirdweb:** use the current official SDK and documented Base network support. Confirm whether a helper deploys, sponsors, or verifies a contract; never assume convenience tooling changes signing or custody.
+- **ContractKit:** verify the package and maintained repository first. Pin versions and keep a separate chain configuration for Base and Celo/MiniPay integrations.
+- **Subgraphs and indexers:** declare network, start block, event ABI, reorg policy, and pagination. For production, add RPC fallback and backfill/lag monitoring.
+- **Wallet UX:** show current chain ID, network name, recipient, token, amount, approvals, and estimated fee. Require explicit chain switching and reject unexpected network changes.
+- **RPC limits:** public RPC endpoints are best-effort. Use provider SLAs or a node for production reads, alerts, and event backfills.
+- **NFT and identity:** use official registry and metadata APIs only, validate chain and contract ownership, and mark metadata/IPFS availability as live observations.
+- **Debugging:** correlate transaction hash, block, explorer, RPC response, reverted reason, account nonce, and deployed implementation.

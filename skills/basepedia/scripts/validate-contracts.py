@@ -45,7 +45,10 @@ def main() -> int:
     errors = []
     rpc_contracts = []
     address_count = 0
-    for filename in ("tokens.json", "tokenized-stocks.json"):
+    seen_addresses = {}
+    ticker_symbols = {}
+
+    for filename in ("contracts.json", "tokens.json", "tokenized-stocks.json"):
         path = SKILL_ROOT / "data" / filename
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -55,36 +58,87 @@ def main() -> int:
         if not isinstance(data, dict):
             errors.append(f"{filename}: top-level JSON value must be an object")
             continue
-        if data.get("chain_id") != 8453:
-            errors.append(f"{filename}: chain_id must be 8453")
-        records = data.get("tokens")
+        if filename == "contracts.json":
+            records = data.get("contracts")
+        else:
+            if data.get("chain_id") != 8453:
+                errors.append(f"{filename}: chain_id must be 8453")
+            records = data.get("tokens")
         if not isinstance(records, list):
-            errors.append(f"{filename}: 'tokens' must be an array")
+            collection = "contracts" if filename == "contracts.json" else "tokens"
+            errors.append(f"{filename}: '{collection}' must be an array")
             continue
         for index, record in enumerate(records):
             if not isinstance(record, dict):
                 errors.append(f"{filename}: record {index} must be an object")
                 continue
-            label = record.get("symbol") or record.get("token_symbol") or f"record {index}"
+            label = record.get("name") or record.get("symbol") or record.get("token_symbol") or f"record {index}"
             address = record.get("address")
             if not isinstance(address, str) or not ADDRESS_PATTERN.fullmatch(address):
                 errors.append(f"{filename} ({label}): invalid EVM address {address!r}")
                 continue
+            normalized_address = address.lower()
+            record_chain_id = record.get("chain_id", 8453)
+            duplicate_key = (filename, record_chain_id, normalized_address)
+            previous = seen_addresses.get(duplicate_key)
+            if previous:
+                errors.append(f"{filename} ({label}): duplicate address {address} also used by {previous}")
+            else:
+                seen_addresses[duplicate_key] = f"{filename}:{label}"
             address_count += 1
-            if filename == "tokens.json":
+            if filename == "contracts.json":
+                required = (
+                    "network",
+                    "chain_id",
+                    "name",
+                    "role",
+                    "address",
+                    "source_url",
+                    "bytecode_check_date",
+                    "source_code_verification_status",
+                    "proxy_or_implementation",
+                    "decimals",
+                    "last_reviewed",
+                    "known_caveats",
+                    "address_kind",
+                )
+                for field in required:
+                    if field not in record:
+                        errors.append(f"{filename} ({label}): missing required field {field}")
+                chain_id = record.get("chain_id")
+                if chain_id not in {8453, 84532}:
+                    errors.append(f"{filename} ({label}): unsupported Base chain_id {chain_id!r}")
+                if record.get("address_kind") not in {"canonical", "third-party"}:
+                    errors.append(f"{filename} ({label}): address_kind must be canonical or third-party")
+                if record.get("source_code_verification_status") not in {
+                    "not_independently_checked",
+                    "verified",
+                    "unverified",
+                    "unknown",
+                }:
+                    errors.append(f"{filename} ({label}): invalid source verification status")
+                if record.get("chain_id") == 8453:
+                    rpc_contracts.append((filename, label, address))
+            elif filename == "tokens.json":
                 decimals = record.get("decimals")
                 if not isinstance(decimals, int) or not 0 <= decimals <= 255:
                     errors.append(f"{filename} ({label}): decimals must be an integer from 0 to 255")
                 if not record.get("sources"):
                     errors.append(f"{filename} ({label}): missing authoritative source")
+                symbol = record.get("symbol")
+                if isinstance(symbol, str):
+                    previous = ticker_symbols.get(symbol.upper())
+                    if previous:
+                        errors.append(f"{filename} ({label}): ticker collision for {symbol} with {previous}")
+                    else:
+                        ticker_symbols[symbol.upper()] = f"{filename}:{label}"
+                rpc_contracts.append((filename, label, address))
             else:
                 decimals = record.get("decimals")
                 if not isinstance(decimals, int) or not 0 <= decimals <= 255:
                     errors.append(f"{filename} ({label}): decimals must be an integer from 0 to 255")
                 if record.get("source_code_verification_status") != "not_asserted_by_api":
                     errors.append(f"{filename} ({label}): API listing must not assert source-code verification")
-            if filename == "tokens.json":
-                rpc_contracts.append((filename, label, address))
 
     if args.check_rpc and not errors:
         try:

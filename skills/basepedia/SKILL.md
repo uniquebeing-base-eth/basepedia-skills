@@ -16,17 +16,22 @@ Help developers build safely and accurately on Base. Use the smallest relevant r
 
 | Task | Read |
 |---|---|
-| Network, RPC, explorers, wallets | [network-info.md](references/network-info.md) |
-| Foundry, Hardhat, Viem, Wagmi, deployment, Builder Codes | [developer-guide.md](references/developer-guide.md) |
-| Token addresses and verification status | [contracts.md](references/contracts.md), then `data/tokens.json` |
-| Coinbase tokenized stocks | [tokenized-stocks.md](references/tokenized-stocks.md), then `data/tokenized-stocks.json` |
-| Protocol integrations | [defi-protocols.md](references/defi-protocols.md), then `data/protocols.json` |
-| Base project discovery | [ecosystem.md](references/ecosystem.md), then `data/ecosystem.json` |
-| Grants, accelerators, quests | [grants-funding.md](references/grants-funding.md), then `data/grants.json` |
-| Agent wallets, AgentKit, x402, identity | [ai-agents.md](references/ai-agents.md) |
-| MiniPay | [minipay.md](references/minipay.md) |
-| Announcements | [news.md](references/news.md), then `data/news.json` |
-| Current source indexes and live data | [live-data-sources.md](references/live-data-sources.md) |
+| Builder setup | [developer-guide.md](references/developer-guide.md), then [network-info.md](references/network-info.md) |
+| Contract lookup or verification | [contracts.md](references/contracts.md), then `data/contracts.json` and `data/tokens.json` |
+| DeFi integrations | [defi-protocols.md](references/defi-protocols.md), then `data/protocols.json` |
+| Stablecoins or fiat ramps | [stablecoins-and-ramps.md](references/stablecoins-and-ramps.md), then [contracts.md](references/contracts.md) |
+| Tokenized stocks | [tokenized-stocks.md](references/tokenized-stocks.md), then `data/tokenized-stocks.json` |
+| Ecosystem discovery | [ecosystem.md](references/ecosystem.md), then `data/ecosystem.json` |
+| Grants, accelerators, hackathons | [grants-funding.md](references/grants-funding.md), then `data/grants.json` |
+| AI agents, AgentKit, Wallet MCP, ERC-8004, x402 | [ai-agents.md](references/ai-agents.md) |
+| Agent security or transaction signing | [agent-wallet-security.md](references/agent-wallet-security.md), then [ai-agents.md](references/ai-agents.md) |
+| Governance or delegation | [governance.md](references/governance.md) |
+| MiniPay/Celo (not Base-native) | [minipay.md](references/minipay.md) |
+| Growth, launch, SEO, incentives | Load `../basepedia-growth/SKILL.md` |
+| Documentation drift or upstream watch | Load `../basepedia-watch/SKILL.md` |
+| Base status or announcements | [news.md](references/news.md), then `data/news.json` |
+| Live source, API, RPC, or explorer lookup | [live-data-sources.md](references/live-data-sources.md) |
+| Security review | [security-and-audit.md](references/security-and-audit.md) |
 
 ## Operating rules
 

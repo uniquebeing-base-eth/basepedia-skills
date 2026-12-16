@@ -1,6 +1,6 @@
 # Contract database
 
-Machine-readable records live in [`data/tokens.json`](../data/tokens.json). This is an intentionally small starter dataset, not an exhaustive token list. Its current size does not meet the 150+ target.
+Machine-readable records live in [`data/contracts.json`](../data/contracts.json) and [`data/tokens.json`](../data/tokens.json). These are intentionally curated starter datasets, not exhaustive lists.
 
 ## Evidence states
 

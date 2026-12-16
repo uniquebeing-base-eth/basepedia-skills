@@ -28,6 +28,9 @@ After installation, ask your coding agent questions such as:
 - [`skills/basepedia/references/`](./skills/basepedia/references/) — task-specific documentation, loaded progressively.
 - [`skills/basepedia/data/`](./skills/basepedia/data/) — machine-readable records packaged with the installable skill.
 - [`skills/basepedia/scripts/`](./skills/basepedia/scripts/) — data validation and an updater for the official Coinbase Tokenized Stocks API.
+- [`skills/basepedia-growth/SKILL.md`](./skills/basepedia-growth/SKILL.md) — Base-specific growth and launch guidance.
+- [`skills/basepedia-watch/SKILL.md`](./skills/basepedia-watch/SKILL.md) — bounded upstream-drift and watch workflow.
+- [`schemas/`](./schemas/) — JSON schemas for contract and token records.
 
 ## Data maintenance
 

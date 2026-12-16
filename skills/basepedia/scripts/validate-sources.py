@@ -2,6 +2,7 @@
 """Validate source URL syntax and required metadata in Basepedia JSON data."""
 
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -9,6 +10,7 @@ from urllib.parse import urlsplit
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 DATASETS = {
+    "contracts.json": ("contracts", "source_url"),
     "tokens.json": ("tokens", "sources"),
     "tokenized-stocks.json": ("tokens", "source_urls"),
     "protocols.json": ("protocols", "sources"),
@@ -16,6 +18,7 @@ DATASETS = {
     "grants.json": ("opportunities", "source"),
     "news.json": ("entries", "source_url"),
 }
+DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}(?:T.*Z)?$")
 
 
 def is_https_url(value: object) -> bool:
@@ -54,6 +57,8 @@ def main() -> int:
             continue
         if not data.get("updated_at"):
             errors.append(f"{filename}: missing updated_at")
+        elif not DATE_PATTERN.fullmatch(str(data["updated_at"])):
+            errors.append(f"{filename}: invalid updated_at {data['updated_at']!r}")
 
         for index, record in enumerate(records):
             if not isinstance(record, dict):

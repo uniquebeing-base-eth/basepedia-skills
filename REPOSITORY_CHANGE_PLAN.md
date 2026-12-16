@@ -1,0 +1,31 @@
+# Repository change plan
+
+## Phase 1: evidence and contract foundation
+
+1. Upgrade narrow routing in `skills/basepedia/SKILL.md`.
+2. Add structured Base contract records and JSON schemas.
+3. Strengthen source, address, duplicate, chain, and Markdown validation.
+4. Add focused fixture-based unit tests.
+5. Add live-data metadata and read-only query examples.
+
+## Phase 2: operational builder toolkit
+
+1. Expand builder, stablecoin, governance, security, and agent-wallet references.
+2. Add stablecoin, DeFi, NFT, indexer, paymaster, migration, and observability checklists.
+3. Improve deployment and verification examples.
+
+## Phase 3: companion skills
+
+1. Add `skills/basepedia-growth/` for Base-specific growth work.
+2. Add `skills/basepedia-watch/` for upstream and drift review.
+3. Keep MiniPay references under Celo-only routing.
+
+## Phase 4: maintenance automation
+
+1. Add mechanical live checks for docs, RPC, status, DefiLlama, explorers, and official APIs.
+2. Require human review for addresses, chain parameters, verification, and legal status.
+3. Generate one reviewable PR per watch run.
+
+## Priority order
+
+Live evidence and transaction safety are prerequisites. Contract metadata, narrow routing, and validation come before broad ecosystem or protocol coverage. Ambiguous or security-sensitive facts remain unknown until primary evidence is available.
