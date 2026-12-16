@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Basepedia DeFi source record",
+  "type": "object",
+  "required": [
+    "id",
+    "protocol_id",
+    "source_url",
+    "source_type",
+    "authentication",
+    "rate_limits",
+    "pagination",
+    "failure_behavior",
+    "recommended_cache_interval",
+    "snapshot_date",
+    "retrieved_at",
+    "evidence_class",
+    "snapshot_sha256",
+    "retrieval_status"
+  ],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "protocol_id": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "pattern": "^https://"},
+    "source_type": {"type": "string", "minLength": 1},
+    "authentication": {"type": "string", "minLength": 1},
+    "rate_limits": {"type": "string", "minLength": 1},
+    "pagination": {"type": "string", "minLength": 1},
+    "failure_behavior": {"type": "string", "minLength": 1},
+    "recommended_cache_interval": {"type": "string", "minLength": 1},
+    "snapshot_date": {"type": "string", "format": "date"},
+    "retrieved_at": {"type": "string", "format": "date-time"},
+    "evidence_class": {"enum": ["official_source", "third_party_live_observation"]},
+    "snapshot_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "retrieval_status": {"enum": ["ok", "blocked"]},
+    "retrieval_error": {"type": "string"}
+  },
+  "additionalProperties": true
+}

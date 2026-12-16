@@ -1,0 +1,202 @@
+{
+  "updated_at": "2026-12-16",
+  "retrieved_at": "2026-12-16T11:11:09Z",
+  "description": "Protocol coverage and network-specific discovery guidance. A missing contract record means not curated, not that no deployment exists.",
+  "protocols": [
+    {
+      "id": "morpho",
+      "name": "Morpho",
+      "category": "lending, markets, and vaults",
+      "source_url": "https://docs.morpho.org/developers/contracts/addresses/",
+      "repository": "https://github.com/morpho-org/morpho-blue-deployment",
+      "networks": {
+        "8453": {"status": "curated", "note": "Morpho Blue is a singleton; markets are identified by market ID, not one market contract per deployment."},
+        "84532": {"status": "curated", "note": "Morpho's address page lists Base Sepolia deployments; these remain testnet-only."}
+      },
+      "discovery": {
+        "markets": "Use the official Morpho API or subgraph and validate market IDs against the chain-specific singleton; do not model each market as a contract.",
+        "source_url": "https://docs.morpho.org/"
+      }
+    },
+    {
+      "id": "aave",
+      "name": "Aave",
+      "category": "lending",
+      "source_url": "https://aave.com/docs/reference/addresses",
+      "repository": "https://github.com/bgd-labs/aave-address-book",
+      "networks": {
+        "8453": {"status": "curated", "note": "Addresses sourced from the generated Aave V3 Base address book."},
+        "84532": {"status": "curated", "note": "Addresses sourced from the generated Aave V3 Base Sepolia address book."}
+      },
+      "discovery": {
+        "markets": "PoolAddressesProvider and PoolDataProvider expose current reserve configuration; reserve tokens are dynamic.",
+        "source_url": "https://github.com/bgd-labs/aave-address-book"
+      }
+    },
+    {
+      "id": "compound",
+      "name": "Compound",
+      "category": "lending",
+      "source_url": "https://docs.compound.finance/",
+      "repository": "https://github.com/compound-finance/comet",
+      "networks": {
+        "8453": {"status": "curated", "note": "Comet market roots are from official deployment manifests."},
+        "84532": {"status": "not_yet_curated", "note": "No Base Sepolia deployment was included in the checked official Base manifests."}
+      },
+      "discovery": {
+        "markets": "Read the official deployment roots and per-market configuration; Comet markets are separate Comet proxies.",
+        "source_url": "https://github.com/compound-finance/comet/tree/main/deployments/base"
+      }
+    },
+    {
+      "id": "aerodrome",
+      "name": "Aerodrome",
+      "category": "DEX, pools, gauges, and governance",
+      "source_url": "https://aerodrome.finance/docs",
+      "repository": "https://github.com/aerodrome-finance/contracts",
+      "networks": {
+        "8453": {"status": "curated", "note": "Core contracts are from the official Base deployment output."},
+        "84532": {"status": "not_yet_curated", "note": "The checked official deployment output targets Base Mainnet."}
+      },
+      "discovery": {
+        "pools": "Use the official FactoryRegistry and PoolFactory; pool and gauge instances are created dynamically.",
+        "source_url": "https://github.com/aerodrome-finance/contracts"
+      }
+    },
+    {
+      "id": "uniswap",
+      "name": "Uniswap",
+      "category": "DEX, liquidity, and periphery",
+      "source_url": "https://developers.uniswap.org/docs/protocols/v3/deployments/v3-base-deployments",
+      "repository": "https://github.com/Uniswap",
+      "networks": {
+        "8453": {"status": "curated", "note": "V3 and V4 deployments are listed separately; V4 pools are keyed by pool ID."},
+        "84532": {"status": "curated", "note": "Only addresses explicitly listed for Base Sepolia are included."}
+      },
+      "discovery": {
+        "pools": "V3 pools are separate instances discovered from V3Factory; V4 pools are managed by PoolManager and identified by pool ID.",
+        "source_url": "https://developers.uniswap.org/docs/protocols/v4/deployments"
+      }
+    },
+    {
+      "id": "moonwell",
+      "name": "Moonwell",
+      "category": "lending, staking, and vaults",
+      "source_url": "https://docs.moonwell.fi/moonwell/protocol-information/contracts",
+      "repository": "https://github.com/moonwell-fi/contracts-open-source",
+      "networks": {
+        "8453": {"status": "curated", "note": "Protocol address table lists Base deployments; markets and vaults remain subject to change."},
+        "84532": {"status": "not_yet_curated", "note": "The checked address page did not provide Base Sepolia deployments."}
+      },
+      "discovery": {
+        "markets": "Use the official Comptroller and protocol API/subgraph to discover active market tokens and vault products.",
+        "source_url": "https://docs.moonwell.fi/moonwell/protocol-information/contracts"
+      }
+    },
+    {
+      "id": "seamless",
+      "name": "Seamless Protocol",
+      "category": "lending and leverage",
+      "source_url": "https://github.com/seamless-protocol/lending-deployment",
+      "repository": "https://github.com/seamless-protocol/lending-deployment",
+      "networks": {
+        "8453": {"status": "curated", "note": "Base Mainnet contracts are from deployment broadcasts whose chain field is 8453."},
+        "84532": {"status": "not_yet_curated", "note": "No Base Sepolia deployment was confirmed in the sources checked."}
+      },
+      "discovery": {
+        "markets": "Populate only from a chain-specific official address source and verify each market through its registry.",
+        "source_url": "https://github.com/seamless-protocol/lending-deployment"
+      }
+    },
+    {
+      "id": "extra-finance",
+      "name": "Extra Finance",
+      "category": "lending and leveraged yield",
+      "source_url": "https://docs.extrafi.io/extra_finance/contracts-and-transparency",
+      "repository": "https://github.com/ExtraFi",
+      "networks": {
+        "8453": {"status": "curated", "note": "Official transparency page explicitly labels two Base DAPP contracts."},
+        "84532": {"status": "not_yet_curated", "note": "No Base Sepolia contract list was confirmed."}
+      },
+      "discovery": {
+        "markets": "Additional markets, pools, and rewards require protocol-specific source and explorer validation.",
+        "source_url": "https://docs.extrafi.io/extra_finance/contracts-and-transparency"
+      }
+    },
+    {
+      "id": "silo",
+      "name": "Silo Finance",
+      "category": "isolated lending markets",
+      "source_url": "https://devdocs.silo.finance/security/smart-contracts.md",
+      "repository": "https://github.com/silo-finance/silo-contracts-v3",
+      "networks": {
+        "8453": {"status": "curated", "note": "Core deployments are explicitly listed in the official Silo - Base section; individual bytecode and source verification remain unchecked."},
+        "84532": {"status": "not_yet_curated", "note": "No Base Sepolia deployment was confirmed in the sources checked."}
+      },
+      "discovery": {
+        "markets": "Use Silo's official factory/deployer and registry/events after the deployment source is validated.",
+        "source_url": "https://devdocs.silo.finance/security/smart-contracts.md"
+      }
+    },
+    {
+      "id": "curve",
+      "name": "Curve",
+      "category": "DEX, pools, and gauges",
+      "source_url": "https://docs.curve.finance/developer/deployments/index.html",
+      "repository": "https://github.com/curvefi/curve-api",
+      "networks": {
+        "8453": {"status": "not_yet_curated", "note": "Official deployment data may be stale; Base deployments need per-address explorer validation."},
+        "84532": {"status": "not_yet_curated", "note": "No Base Sepolia deployment was confirmed in the sources checked."}
+      },
+      "discovery": {
+        "pools": "Use the official deployment JSON and factories/registries; retain conflicting or stale records for human review.",
+        "source_url": "https://api.curve.finance/v1/getPools/base"
+      }
+    },
+    {
+      "id": "balancer",
+      "name": "Balancer",
+      "category": "DEX, pools, vaults, and gauges",
+      "source_url": "https://github.com/balancer/balancer-deployments",
+      "repository": "https://github.com/balancer/balancer-deployments",
+      "networks": {
+        "8453": {"status": "curated", "note": "Base deployment manifests include shared Vault and per-version factories/utilities."},
+        "84532": {"status": "not_yet_curated", "note": "No Base Sepolia deployment file was confirmed."}
+      },
+      "discovery": {
+        "pools": "Pool instances are created through versioned factories and indexed in the Vault; discover via protocol registries/subgraph.",
+        "source_url": "https://github.com/balancer/balancer-deployments"
+      }
+    },
+    {
+      "id": "pendle",
+      "name": "Pendle",
+      "category": "yield markets and trading",
+      "source_url": "https://docs.pendle.finance/pendle-v2-dev/Deployments",
+      "repository": "https://github.com/pendle-finance/pendle-core-v2-public",
+      "networks": {
+        "8453": {"status": "curated", "note": "Base is identified by chain ID 8453 in the official deployment manifest."},
+        "84532": {"status": "not_yet_curated", "note": "No Base Sepolia deployment manifest was confirmed."}
+      },
+      "discovery": {
+        "markets": "Markets, SYs, PTs, and YTs are created through versioned factories; read the chain-specific deployment manifest and events.",
+        "source_url": "https://github.com/pendle-finance/pendle-core-v2-public"
+      }
+    },
+    {
+      "id": "beefy",
+      "name": "Beefy",
+      "category": "yield vaults",
+      "source_url": "https://docs.beefy.finance/additional-resources/contract-addresses",
+      "repository": "https://github.com/beefyfinance/beefy-api",
+      "networks": {
+        "8453": {"status": "dynamic_discovery_only", "note": "Vaults and strategies are dynamic; the official public API is a third-party protocol observation, not Base endorsement."},
+        "84532": {"status": "not_yet_curated", "note": "The public vault API's Base chain records do not establish Base Sepolia deployments."}
+      },
+      "discovery": {
+        "vaults": "Read https://api.beefy.finance/vaults and filter chain=base; API status and metadata are not source-verification claims.",
+        "source_url": "https://api.beefy.finance/vaults"
+      }
+    }
+  ]
+}

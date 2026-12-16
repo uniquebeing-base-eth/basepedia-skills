@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Basepedia DeFi protocol coverage record",
+  "type": "object",
+  "required": ["id", "name", "category", "source_url", "repository", "networks", "discovery"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "pattern": "^https://"},
+    "repository": {"type": "string", "pattern": "^https://"},
+    "networks": {
+      "type": "object",
+      "required": ["8453", "84532"],
+      "properties": {
+        "8453": {"$ref": "#/$defs/networkCoverage"},
+        "84532": {"$ref": "#/$defs/networkCoverage"}
+      },
+      "additionalProperties": false
+    },
+    "discovery": {"type": "object"}
+  },
+  "$defs": {
+    "networkCoverage": {
+      "type": "object",
+      "required": ["status", "note"],
+      "properties": {
+        "status": {
+          "enum": ["curated", "dynamic_discovery_only", "not_yet_curated", "not_listed_by_checked_source"]
+        },
+        "note": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "additionalProperties": true
+}

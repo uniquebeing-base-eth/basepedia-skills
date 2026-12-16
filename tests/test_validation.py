@@ -12,7 +12,12 @@ SKILL_ROOT = ROOT / "skills" / "basepedia"
 
 class BasepediaValidationTests(unittest.TestCase):
     def test_current_datasets_validate(self):
-        for script in ("validate-sources.py", "validate-contracts.py", "validate-markdown.py"):
+        for script in (
+            "validate-sources.py",
+            "validate-contracts.py",
+            "validate-defi-registry.py",
+            "validate-markdown.py",
+        ):
             result = subprocess.run(
                 [sys.executable, str(SKILL_ROOT / "scripts" / script)],
                 cwd=ROOT,
@@ -181,6 +186,249 @@ class BasepediaValidationTests(unittest.TestCase):
         defi = (SKILL_ROOT / "references" / "defi-protocols.md").read_text()
         for required in ("testnet", "source-code", "human approval", "simulate"):
             self.assertIn(required.lower(), (developer + defi).lower())
+
+    def test_defi_registry_records_are_network_scoped_and_source_backed(self):
+        registry_dir = SKILL_ROOT / "data" / "defi"
+        protocols = json.loads((registry_dir / "protocols.json").read_text())
+        contracts = json.loads((registry_dir / "contracts.json").read_text())
+        self.assertEqual(len(protocols["protocols"]), 13)
+        self.assertGreater(len(contracts["contracts"]), 0)
+        module = runpy.run_path(
+            str(SKILL_ROOT / "scripts" / "validate-defi-registry.py")
+        )
+        self.assertEqual(module["validate_registry"](protocols, contracts), [])
+        self.assertEqual(
+            {record["chain_id"] for record in contracts["contracts"]}, {8453, 84532}
+        )
+
+    def test_defi_source_and_live_snapshot_metadata_are_validated(self):
+        registry_dir = SKILL_ROOT / "data" / "defi"
+        protocols = json.loads((registry_dir / "protocols.json").read_text())
+        sources = json.loads((registry_dir / "sources.json").read_text())
+        vaults = json.loads((registry_dir / "vaults.json").read_text())
+        discovery = json.loads((registry_dir / "discovery.json").read_text())
+        module = runpy.run_path(
+            str(SKILL_ROOT / "scripts" / "validate-defi-registry.py")
+        )
+        protocol_ids = {record["id"] for record in protocols["protocols"]}
+        self.assertEqual(module["validate_source_registry"](sources, protocol_ids), [])
+        self.assertEqual(module["validate_vault_snapshot"](vaults), [])
+        self.assertEqual(
+            module["validate_discovery_registry"](discovery, protocol_ids), []
+        )
+        self.assertGreater(len(vaults["vaults"]), 100)
+
+    def test_defi_discovery_rejects_missing_policy_and_unknown_networks(self):
+        module = runpy.run_path(
+            str(SKILL_ROOT / "scripts" / "validate-defi-registry.py")
+        )
+        protocol_ids = {"uniswap"}
+        mechanism = {
+            "id": "test-pools",
+            "protocol_id": "uniswap",
+            "chain_ids": [1],
+            "mechanism": "Discover pools from factory events.",
+            "source_url": "https://example.org",
+            "authentication": "Public RPC.",
+            "rate_limits": "Provider limits apply.",
+            "pagination": "Block-range pagination.",
+            "failure_behavior": "Keep cached data and report blocked.",
+            "recommended_cache_interval": "1 hour",
+            "evidence_class": "official_source",
+            "review_required": True,
+        }
+        errors = module["validate_discovery_registry"](
+            {"mechanisms": [mechanism]}, protocol_ids
+        )
+        self.assertTrue(any("chain_ids may only include" in error for error in errors))
+        del mechanism["pagination"]
+        errors = module["validate_discovery_registry"](
+            {"mechanisms": [mechanism]}, protocol_ids
+        )
+        self.assertTrue(any("missing required discovery field pagination" in error for error in errors))
+
+    def test_defi_proxy_implementation_is_a_distinct_evm_address(self):
+        module = runpy.run_path(
+            str(SKILL_ROOT / "scripts" / "validate-defi-registry.py")
+        )
+        protocols = json.loads(
+            (SKILL_ROOT / "data" / "defi" / "protocols.json").read_text()
+        )
+        contracts = json.loads(
+            (SKILL_ROOT / "data" / "defi" / "contracts.json").read_text()
+        )
+        record = next(
+            item for item in contracts["contracts"] if item.get("proxy") is not None
+        )
+        malformed = {**record, "proxy": {"implementation_address": "0x1234"}}
+        errors = module["validate_registry"](
+            protocols, {"contracts": [malformed]}
+        )
+        self.assertTrue(any("implementation_address must be an EVM address" in error for error in errors))
+        self_implementing = {
+            **record,
+            "proxy": {"implementation_address": record["address"]},
+        }
+        errors = module["validate_registry"](
+            protocols, {"contracts": [self_implementing]}
+        )
+        self.assertTrue(any("proxy cannot implement itself" in error for error in errors))
+
+    def test_defi_rpc_presence_checks_referenced_implementation_separately(self):
+        module = runpy.run_path(
+            str(SKILL_ROOT / "scripts" / "validate-defi-registry.py")
+        )
+        calls = []
+
+        def fake_rpc(url, method, params):
+            calls.append((method, params))
+            if method == "eth_chainId":
+                return hex(8453)
+            return "0x6000"
+
+        module["check_rpc_presence"].__globals__["rpc_call"] = fake_rpc
+        errors, counts = module["check_rpc_presence"](
+            [
+                {
+                    "id": "proxy-fixture",
+                    "chain_id": 8453,
+                    "address": "0x1111111111111111111111111111111111111111",
+                    "proxy": {
+                        "implementation_address": "0x2222222222222222222222222222222222222222"
+                    },
+                }
+            ]
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(counts, {8453: 1})
+        self.assertEqual(
+            [params[0] for method, params in calls if method == "eth_getCode"],
+            [
+                "0x1111111111111111111111111111111111111111",
+                "0x2222222222222222222222222222222222222222",
+            ],
+        )
+
+        def missing_implementation_rpc(url, method, params):
+            if method == "eth_chainId":
+                return hex(8453)
+            return "0x" if params[0].endswith("2222222222222222222222222222222222222222") else "0x6000"
+
+        module["check_rpc_presence"].__globals__["rpc_call"] = missing_implementation_rpc
+        errors, _ = module["check_rpc_presence"](
+            [
+                {
+                    "id": "proxy-fixture",
+                    "chain_id": 8453,
+                    "address": "0x1111111111111111111111111111111111111111",
+                    "proxy": {
+                        "implementation_address": "0x2222222222222222222222222222222222222222"
+                    },
+                }
+            ]
+        )
+        self.assertTrue(any("no bytecode at referenced implementation" in error for error in errors))
+
+    def test_defi_registry_rejects_duplicate_chain_address_and_unverified_claim(self):
+        module = runpy.run_path(
+            str(SKILL_ROOT / "scripts" / "validate-defi-registry.py")
+        )
+        protocol = {
+            "id": "test-protocol",
+            "name": "Test",
+            "source_url": "https://example.org/docs",
+            "repository": "https://github.com/example/test",
+            "networks": {
+                "8453": {"status": "curated"},
+                "84532": {"status": "not_listed"},
+            },
+            "discovery": {},
+        }
+        contract = {
+            "id": "test-contract",
+            "protocol_id": "test-protocol",
+            "network": "Base Mainnet",
+            "chain_id": 8453,
+            "name": "Test Contract",
+            "category": "core",
+            "purpose": "Fixture record",
+            "address": "0x1111111111111111111111111111111111111111",
+            "source_url": "https://example.org/contracts",
+            "source_repository": "https://github.com/example/test",
+            "explorer_url": "https://basescan.org/address/0x1111111111111111111111111111111111111111",
+            "abi_or_source_reference": None,
+            "deployment_transaction": None,
+            "verification_status": "verified",
+            "deployment_status": "active",
+            "last_checked": "2026-12-17T00:00:00Z",
+            "bytecode_check_date": None,
+            "proxy": None,
+            "decimals": None,
+            "address_kind": "canonical",
+            "known_caveats": "",
+        }
+        contracts = {"contracts": [contract, {**contract, "id": "duplicate"}]}
+        errors = module["validate_registry"](
+            {"protocols": [protocol]}, contracts
+        )
+        self.assertTrue(any("duplicate chain/address" in error for error in errors))
+        self.assertTrue(
+            any("verification" in error.lower() for error in errors)
+        )
+
+    def test_defi_refresh_normalizes_live_beefy_data_without_verification_claims(self):
+        module = runpy.run_path(
+            str(SKILL_ROOT / "scripts" / "refresh-defi-registry.py")
+        )
+        record = module["normalize_beefy_vault"](
+            {
+                "id": "sample-base-vault",
+                "name": "Sample Vault",
+                "chain": "base",
+                "status": "active",
+                "tokenAddress": "0x1111111111111111111111111111111111111111",
+                "earnContractAddress": "0x2222222222222222222222222222222222222222",
+                "strategy": "0x3333333333333333333333333333333333333333",
+            },
+            "2026-12-17T00:00:00Z",
+        )
+        self.assertEqual(record["chain_id"], 8453)
+        self.assertEqual(record["deployment_status"], "active")
+        self.assertEqual(record["verification_status"], "unknown")
+        self.assertEqual(
+            module["compare_addresses"](
+                [{"id": "old", "address": "0x1111111111111111111111111111111111111111"}],
+                [{"id": "new", "address": "0x2222222222222222222222222222222222222222"}],
+            )["new"],
+            ["new"],
+        )
+        changed = module["compare_addresses"](
+            [{"id": "same", "address": "0x1111111111111111111111111111111111111111", "api_status": "active", "strategy_address": "0x3333333333333333333333333333333333333333"}],
+            [{"id": "same", "address": "0x1111111111111111111111111111111111111111", "api_status": "eol", "strategy_address": "0x4444444444444444444444444444444444444444"}],
+        )
+        self.assertEqual(changed["status_changed"], ["same"])
+        self.assertEqual(changed["strategy_changed"], ["same"])
+
+    def test_defi_source_fingerprints_require_human_review_on_change_and_report_blocks(self):
+        module = runpy.run_path(
+            str(SKILL_ROOT / "scripts" / "refresh-defi-registry.py")
+        )
+
+        def fake_fetch(url):
+            if url.endswith("/blocked"):
+                raise TimeoutError("timeout")
+            return b"current"
+
+        results = module["fingerprint_sources"](
+            [
+                {"id": "changed", "source_url": "https://example.org", "snapshot_sha256": "0" * 64},
+                {"id": "blocked", "source_url": "https://example.org/blocked", "snapshot_sha256": "1" * 64},
+            ],
+            fake_fetch,
+        )
+        self.assertEqual(results[0]["status"], "changed")
+        self.assertEqual(results[0]["action"], "human_review")
+        self.assertEqual(results[1]["status"], "blocked")
 
 
 if __name__ == "__main__":

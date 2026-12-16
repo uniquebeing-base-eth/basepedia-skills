@@ -1,29 +1,51 @@
-# DeFi protocol directory
+# DeFi protocol directory and contract registry
 
-The starter data is in [`data/protocols.json`](../data/protocols.json). The [official Base ecosystem directory](https://www.base.org/ecosystem) is useful for discovering projects, but explicitly lists independent third-party products and does not endorse them. Confirm Base deployment and integration details in each protocol's own documentation before recommending an address or calling a contract.
+The network-scoped DeFi contract registry is in [`data/defi/`](../data/defi/):
 
-## Initial research links
+- `protocols.json` records coverage status separately for Base Mainnet (`8453`) and Base Sepolia (`84532`).
+- `contracts.json` contains curated, network-specific contract records, supporting roles beyond each protocol's primary contract.
+- `vaults.json` is a dated Beefy API snapshot. It is a changing third-party observation, not an endorsement, audit, or source-verification claim.
+- `sources.json` records source retrieval policy and fingerprints.
+- `discovery.json` documents how to find dynamic markets, pools, and vaults without treating each instance as a static deployment.
 
-| Category | Protocol | Official documentation |
-|---|---|---|
-| DEX / liquidity | Aerodrome | [aerodrome.finance](https://aerodrome.finance/docs) |
-| DEX | Uniswap | [Uniswap developer docs](https://docs.uniswap.org/) |
-| Lending | Aave | [Aave developer docs](https://aave.com/docs) |
-| Lending / vaults | Morpho | [Morpho docs](https://docs.morpho.org/) |
-| Lending | Compound | [Compound docs](https://docs.compound.finance/) |
+## Evidence and safety
 
-These links are discovery starting points, not attestations that every named deployment, market, pool, or contract is active on Base. The structured records intentionally omit addresses until a Base deployment is confirmed from authoritative sources.
+Records retain official protocol documentation or repository URLs, chain IDs, Base explorer links, source-verification state, bytecode-check state, proxy information, deployment status, last-review timestamps, and caveats. A source URL supporting an address is not proof of bytecode presence or explorer source verification. Registry inclusion is not a safety assessment or Base endorsement.
+
+The static list is intentionally not an exhaustive enumeration of every pool, market, vault, or strategy. Some systems use singleton contracts with IDs; others create contracts through factories. Use the protocol's documented discovery mechanism and chain-specific registry, then independently verify candidates before integration.
+
+## Refresh and validation
+
+The refresh command is read-only and reports changed/blocked sources and Beefy API differences; it never replaces addresses:
+
+```sh
+python skills/basepedia/scripts/refresh-defi-registry.py --check-live
+```
+
+Validate registry metadata without network access:
+
+```sh
+python skills/basepedia/scripts/validate-defi-registry.py
+```
+
+Optionally check the public Base RPC chain ID and bytecode presence for each record and any referenced proxy implementation:
+
+```sh
+python skills/basepedia/scripts/validate-defi-registry.py --check-rpc
+```
+
+RPC presence is an independent observation and never changes source-verification status. It also does not prove a proxy currently points to the listed implementation. A failed or partial lookup must remain explicitly failed/blocked; it is not evidence that a deployment was removed.
 
 ## Integration checklist
 
 Before writing an integration:
 
-1. Select the protocol's official documentation for Base and the precise product/version.
+1. Select a record for the exact network, product, and protocol version.
 2. Confirm chain ID, address, ABI, deployment status, and explorer source verification independently.
-3. Read the protocol's current security, risk, and supported-asset guidance.
-4. Use a documented SDK/API where available; do not infer an ABI from a name or symbol.
-5. Treat rates, TVL, vault availability, and markets as live data, not static guarantees.
-
-Future curation should cover DEXs, lending, yield and vaults, stablecoins, derivatives, prediction markets, bridges, liquid staking, and RWA using primary protocol sources.
+3. Use `discovery.json` for dynamic markets/pools and preserve its authentication, pagination, rate-limit, cache, and failure notes.
+4. Read the protocol's current security, risk, and supported-asset guidance.
+5. Use a documented SDK/API where available; do not infer an ABI from a name or symbol.
+6. Treat rates, TVL, vault availability, and markets as live data, not static guarantees.
+7. Test on Base Sepolia first. Simulate transactions and require human approval before deployment or signing.
 
 Use [DeFi integration patterns](defi-integrations.md) for quotes, slippage, approvals, rewards, liquidity, and bridge safety.

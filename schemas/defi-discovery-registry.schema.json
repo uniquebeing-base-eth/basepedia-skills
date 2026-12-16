@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Basepedia DeFi discovery registry",
+  "type": "object",
+  "required": ["updated_at", "retrieved_at", "policy", "mechanisms"],
+  "properties": {
+    "updated_at": {"type": "string", "format": "date"},
+    "retrieved_at": {"type": "string", "format": "date-time"},
+    "policy": {"type": "string", "minLength": 1},
+    "mechanisms": {
+      "type": "array",
+      "items": {"$ref": "defi-discovery.schema.json"}
+    }
+  },
+  "additionalProperties": false
+}

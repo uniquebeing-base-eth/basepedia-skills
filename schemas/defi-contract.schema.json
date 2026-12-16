@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Basepedia DeFi deployment record",
+  "type": "object",
+  "required": [
+    "id", "protocol_id", "network", "chain_id", "name", "category", "purpose",
+    "address", "source_url", "source_repository", "explorer_url",
+    "abi_or_source_reference", "deployment_transaction", "verification_status",
+    "deployment_status", "last_checked", "bytecode_check_date",
+    "bytecode_check_status", "proxy", "decimals", "address_kind", "known_caveats"
+  ],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "protocol_id": {"type": "string", "minLength": 1},
+    "network": {"enum": ["Base Mainnet", "Base Sepolia"]},
+    "chain_id": {"enum": [8453, 84532]},
+    "name": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string", "minLength": 1},
+    "address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$"},
+    "source_url": {"type": "string", "pattern": "^https://"},
+    "source_repository": {"type": "string", "pattern": "^https://"},
+    "explorer_url": {"type": "string", "pattern": "^https://"},
+    "abi_or_source_reference": {"type": ["string", "null"]},
+    "deployment_transaction": {"type": ["string", "null"]},
+    "verification_status": {"enum": ["unknown", "unverified", "verified", "not_applicable"]},
+    "verification_evidence": {"type": ["string", "null"], "pattern": "^https://"},
+    "verification_checked_at": {"type": ["string", "null"]},
+    "deployment_status": {"enum": ["active", "deprecated", "replaced", "unknown"]},
+    "last_checked": {"type": "string", "format": "date-time"},
+    "bytecode_check_date": {"type": ["string", "null"], "format": "date"},
+    "bytecode_check_status": {"enum": ["present", "missing", "not_checked", "failed"]},
+    "proxy": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["implementation_address"],
+          "properties": {
+            "implementation_address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$"}
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "decimals": {"type": ["integer", "null"], "minimum": 0, "maximum": 255},
+    "address_kind": {"enum": ["canonical", "third-party", "community"]},
+    "known_caveats": {"type": "string"}
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {"properties": {"verification_status": {"const": "verified"}}},
+      "then": {
+        "required": ["verification_evidence", "verification_checked_at"],
+        "properties": {
+          "verification_evidence": {"type": "string", "pattern": "^https://"},
+          "verification_checked_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  ]
+}
