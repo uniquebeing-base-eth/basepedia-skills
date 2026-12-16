@@ -188,7 +188,8 @@ Before adding or updating a record:
 4. Do not invent a missing address, chain parameter, deployment, grant status, or endorsement.
 5. Add focused fixture tests when introducing a new data shape or validation behavior.
 6. Require human review for addresses, chain IDs, proxy implementations, verification claims, eligibility, and signing permissions.
-
+7. All verified pull request will be added.
+8. 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`MIGRATION.md`](MIGRATION.md), and [`CHANGELOG.md`](CHANGELOG.md).
 
 ## License
