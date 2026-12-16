@@ -1,0 +1,66 @@
+{
+  "updated_at": "2026-12-16",
+  "source": "https://www.base.org/ecosystem",
+  "directory_note": "This is a small sample of directory-listed third-party projects, not a comprehensive or endorsed project list.",
+  "categories": [
+    "DeFi",
+    "payments",
+    "social",
+    "gaming",
+    "AI",
+    "infrastructure",
+    "developer tools",
+    "consumer applications",
+    "tokenized assets",
+    "RWA",
+    "NFT",
+    "trading"
+  ],
+  "projects": [
+    {
+      "name": "A0x",
+      "description": "Agentic no-code platform to build tokenized social media AI agents.",
+      "website": "https://a0x.co",
+      "documentation": null,
+      "github": null,
+      "x_account": null,
+      "category": "AI",
+      "contracts": [],
+      "apis": [],
+      "directory_status": "listed_by_base_directory_not_endorsed",
+      "sources": [
+        "https://www.base.org/ecosystem"
+      ]
+    },
+    {
+      "name": "AIBased",
+      "description": "AI image generation, dynamic NFTs, and analytics, according to the directory listing.",
+      "website": "https://aibased.app",
+      "documentation": null,
+      "github": null,
+      "x_account": null,
+      "category": "AI",
+      "contracts": [],
+      "apis": [],
+      "directory_status": "listed_by_base_directory_not_endorsed",
+      "sources": [
+        "https://www.base.org/ecosystem"
+      ]
+    },
+    {
+      "name": "AITV",
+      "description": "AI agent livestream project, according to the directory listing.",
+      "website": "https://aitv.gg",
+      "documentation": null,
+      "github": null,
+      "x_account": null,
+      "category": "AI",
+      "contracts": [],
+      "apis": [],
+      "directory_status": "listed_by_base_directory_not_endorsed",
+      "sources": [
+        "https://www.base.org/ecosystem"
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ description: >-
 license: MIT
 metadata:
   author: uniquebeing-base-eth
+  version: "1.0.0"
 ---
 
 # Basepedia

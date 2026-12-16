@@ -1,0 +1,49 @@
+{
+  "updated_at": "2026-12-16",
+  "opportunities": [
+    {
+      "program": "Base Builder Grant",
+      "type": "grant",
+      "funding_amount": "Up to USD 5,000, as stated on the Base Builders page",
+      "eligibility": "See the current official program page; focus areas and requirements may change.",
+      "application_url": "https://docs.base.org/get-started/builders",
+      "deadline": null,
+      "status": "current_status_unconfirmed",
+      "status_checked_at": null,
+      "source": "https://docs.base.org/get-started/builders"
+    },
+    {
+      "program": "Base Batches",
+      "type": "accelerator_and_investment",
+      "funding_amount": "USD 100,000 investment, according to Base documentation",
+      "eligibility": "Early-stage teams; see current program requirements.",
+      "application_url": "https://www.base.org/batches/apply",
+      "deadline": null,
+      "status": "current_status_unconfirmed",
+      "status_checked_at": null,
+      "source": "https://docs.base.org/get-started/base-batches"
+    },
+    {
+      "program": "Base Ecosystem Fund",
+      "type": "pre_seed_and_seed_investment",
+      "funding_amount": null,
+      "eligibility": "Pre-seed and seed teams building onchain businesses on Base; see current official criteria.",
+      "application_url": "https://www.base.org/ecosystem-fund/apply",
+      "deadline": null,
+      "status": "current_status_unconfirmed",
+      "status_checked_at": null,
+      "source": "https://docs.base.org/get-started/base-ecosystem-fund"
+    },
+    {
+      "program": "Base Builder Quests",
+      "type": "quest_or_bounty",
+      "funding_amount": null,
+      "eligibility": "Varies by individual quest.",
+      "application_url": "https://x.com/buildonbase",
+      "deadline": null,
+      "status": "current_status_unconfirmed",
+      "status_checked_at": null,
+      "source": "https://docs.base.org/get-started/builders"
+    }
+  ]
+}

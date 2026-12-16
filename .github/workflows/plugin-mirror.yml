@@ -1,0 +1,45 @@
+name: Plugin mirror
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - skill: basepedia
+            plugin: plugin
+          - skill: basepedia-growth
+            plugin: plugin-growth
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify skill mirror
+        shell: bash
+        run: |
+          if [ "$SKILL" = "basepedia" ]; then
+            rsync -a --delete --exclude 'data/tokenized-stocks.json' "skills/$SKILL/" "/tmp/$SKILL-mirror/"
+            diff -r "/tmp/$SKILL-mirror" "$PLUGIN/skills/$SKILL"
+          else
+            diff -r "skills/$SKILL" "$PLUGIN/skills/$SKILL"
+          fi
+      - name: Verify plugin manifest version
+        shell: bash
+        run: |
+          SKILL_VERSION=$(grep -E '^[[:space:]]*version:' "skills/$SKILL/SKILL.md" | head -1 | sed -E 's/^[[:space:]]*version:[[:space:]]*//; s/^"(.*)"$/\1/')
+          PLUGIN_VERSION=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$PLUGIN/.claude-plugin/plugin.json")
+          test -n "$SKILL_VERSION"
+          test "$SKILL_VERSION" = "$PLUGIN_VERSION"
+      - name: Verify UTF-8 and plugin text cap
+        shell: bash
+        run: |
+          BYTES=$(find "$PLUGIN" -type f ! -name '*.png' -print0 | xargs -0 cat | wc -c | tr -d ' ')
+          test "$BYTES" -le 512000
+          find "$PLUGIN" -type f -name '*.json' -exec python -m json.tool {} >/dev/null \;

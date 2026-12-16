@@ -1,0 +1,34 @@
+name: Skill release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/basepedia/SKILL.md'
+      - 'skills/basepedia-growth/SKILL.md'
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create skill release tags
+        shell: bash
+        run: |
+          set -e
+          for SKILL in basepedia basepedia-growth; do
+            VERSION=$(grep -E '^[[:space:]]*version:' "skills/$SKILL/SKILL.md" | head -1 | sed -E 's/^[[:space:]]*version:[[:space:]]*//; s/^"(.*)"$/\1/')
+            test -n "$VERSION"
+            TAG="${SKILL}-v${VERSION}"
+            if git rev-parse "$TAG" >/dev/null 2>&1; then
+              echo "Tag $TAG already exists"
+            else
+              git tag "$TAG"
+              git push origin "$TAG"
+            fi
+          done

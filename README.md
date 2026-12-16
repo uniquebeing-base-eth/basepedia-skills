@@ -31,6 +31,8 @@ After installation, ask your coding agent questions such as:
 - [`skills/basepedia-growth/SKILL.md`](./skills/basepedia-growth/SKILL.md) — Base-specific growth and launch guidance.
 - [`skills/basepedia-watch/SKILL.md`](./skills/basepedia-watch/SKILL.md) — bounded upstream-drift and watch workflow.
 - [`schemas/`](./schemas/) — JSON schemas for contract and token records.
+- [`plugin/`](./plugin/) — versioned Claude plugin mirror for the Basepedia core skill.
+- [`plugin-growth/`](./plugin-growth/) — versioned Claude plugin mirror for Basepedia Growth.
 
 ## Data maintenance
 

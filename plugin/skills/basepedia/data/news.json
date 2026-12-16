@@ -1,0 +1,42 @@
+{
+  "updated_at": "2026-12-16",
+  "source_index": "https://docs.base.org/",
+  "entries": [
+    {
+      "headline": "Base Micropayments developer guide published",
+      "summary": "Base documentation describes x402 micropayment flows on Base Sepolia using test USDC.",
+      "publication_date": "2026-12-14",
+      "publication_date_source": "https://docs.base.org/",
+      "category": "payments_and_x402",
+      "source_type": "official_base_documentation",
+      "source_url": "https://docs.base.org/build-on-base/accept-payments/pay-per-api-request"
+    },
+    {
+      "headline": "Base Earn API documentation published",
+      "summary": "Base documentation introduces an API for integrating earn products, including vault catalogs and positions.",
+      "publication_date": "2026-11-02",
+      "publication_date_source": "https://docs.base.org/",
+      "category": "defi_and_developer_tools",
+      "source_type": "official_base_documentation",
+      "source_url": "https://docs.base.org/sdks/base-earn/overview"
+    },
+    {
+      "headline": "Foundry for Base documentation published",
+      "summary": "Base documentation covers local and forked development with Base-specific execution support.",
+      "publication_date": "2026-10-22",
+      "publication_date_source": "https://docs.base.org/",
+      "category": "developer_tools",
+      "source_type": "official_base_documentation",
+      "source_url": "https://docs.base.org/sdks/base-anvil"
+    },
+    {
+      "headline": "Tokenized Stocks API documentation published",
+      "summary": "Base documentation describes the read-only API for Coinbase-issued tokenized-stock records on Base.",
+      "publication_date": "2026-09-24",
+      "publication_date_source": "https://docs.base.org/",
+      "category": "tokenized_assets",
+      "source_type": "official_base_documentation",
+      "source_url": "https://docs.base.org/sdks/tokenized-stocks/overview"
+    }
+  ]
+}

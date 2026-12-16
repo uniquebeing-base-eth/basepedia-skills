@@ -43,6 +43,10 @@ Official-source collection: A structured registry and read-only crawler now inde
 official Base/CDP starting collection, record retrieval and cache metadata, and explicitly
 retain blocked or 404 URLs for human review.
 
+Plugin distribution: Core and Growth manifests, skill mirrors, mirror validation, text-size
+guards, and versioned release tags are now in place. The large tokenized-stock snapshot
+remains in the source skill and is excluded from the bounded core plugin mirror.
+
 ## Priority order
 
 Live evidence and transaction safety are prerequisites. Contract metadata, narrow routing, and validation come before broad ecosystem or protocol coverage. Ambiguous or security-sensitive facts remain unknown until primary evidence is available.

@@ -1,0 +1,26 @@
+{
+  "name": "basepedia",
+  "displayName": "Basepedia",
+  "version": "1.0.0",
+  "description": "Source-backed Base developer guidance for network setup, contracts, DeFi, stablecoins, agents, governance, funding, and transactions.",
+  "author": {
+    "name": "uniquebeing-base-eth",
+    "url": "https://github.com/uniquebeing-base-eth"
+  },
+  "license": "MIT",
+  "homepage": "https://docs.base.org",
+  "repository": "https://github.com/uniquebeing-base-eth/basepedia-skills",
+  "documentationUrl": "https://github.com/uniquebeing-base-eth/basepedia-skills",
+  "keywords": [
+    "base",
+    "blockchain",
+    "web3",
+    "stablecoins",
+    "defi",
+    "smart contracts",
+    "ai agents",
+    "x402",
+    "governance",
+    "grants"
+  ]
+}

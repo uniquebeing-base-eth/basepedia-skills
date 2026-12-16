@@ -1,0 +1,26 @@
+{
+  "name": "basepedia-growth",
+  "displayName": "Basepedia Growth",
+  "version": "1.0.0",
+  "description": "Base-specific growth, UX, launch, GTM, incentives, analytics, SEO, treasury, branding, and attribution guidance.",
+  "author": {
+    "name": "uniquebeing-base-eth",
+    "url": "https://github.com/uniquebeing-base-eth"
+  },
+  "license": "MIT",
+  "homepage": "https://www.base.org",
+  "repository": "https://github.com/uniquebeing-base-eth/basepedia-skills",
+  "documentationUrl": "https://github.com/uniquebeing-base-eth/basepedia-skills",
+  "keywords": [
+    "base",
+    "growth",
+    "go-to-market",
+    "analytics",
+    "referrals",
+    "seo",
+    "ux",
+    "stablecoins",
+    "brand",
+    "attribution"
+  ]
+}
