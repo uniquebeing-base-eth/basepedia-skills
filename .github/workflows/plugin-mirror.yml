@@ -28,7 +28,10 @@ jobs:
         shell: bash
         run: |
           if [ "$SKILL" = "basepedia" ]; then
-            rsync -a --delete --exclude 'data/tokenized-stocks.json' "skills/$SKILL/" "/tmp/$SKILL-mirror/"
+            rsync -a --delete --delete-excluded \
+              --exclude 'data/tokenized-stocks.json' \
+              --exclude 'data/defi/vaults.json' \
+              "skills/$SKILL/" "/tmp/$SKILL-mirror/"
             diff -r "/tmp/$SKILL-mirror" "$PLUGIN/skills/$SKILL"
           else
             diff -r "skills/$SKILL" "$PLUGIN/skills/$SKILL"

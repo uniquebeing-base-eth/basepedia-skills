@@ -19,7 +19,7 @@ Help developers build safely and accurately on Base. Use the smallest relevant r
 |---|---|
 | Builder setup | [developer-guide.md](references/developer-guide.md), then [network-info.md](references/network-info.md) |
 | Contract lookup or verification | [contracts.md](references/contracts.md), then `data/contracts.json` and `data/tokens.json` |
-| DeFi contracts, markets, pools, vaults | [defi-protocols.md](references/defi-protocols.md), then the relevant files in `data/defi/` (`contracts.json`, `protocols.json`, `discovery.json`, or `vaults.json`) |
+| DeFi contracts, markets, pools, vaults | [defi-protocols.md](references/defi-protocols.md), then the relevant files in `data/defi/` (`contracts.json`, `protocols.json`, `discovery.json`; use the live Beefy API when the optional `vaults.json` snapshot is not packaged) |
 | DeFi transaction/integration patterns | [defi-integrations.md](references/defi-integrations.md), then only the relevant protocol record in `data/defi/` |
 | Stablecoins or fiat ramps | [stablecoins-and-ramps.md](references/stablecoins-and-ramps.md), then [contracts.md](references/contracts.md) |
 | Tokenized stocks | [tokenized-stocks.md](references/tokenized-stocks.md), then `data/tokenized-stocks.json` |

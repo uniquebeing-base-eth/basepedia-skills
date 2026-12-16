@@ -125,6 +125,14 @@ def fetch_json(url):
     return json.loads(fetch_bytes(url).decode("utf-8"))
 
 
+def load_cached_vault_snapshot(path):
+    try:
+        cached_data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return [], "not_bundled"
+    return cached_data.get("vaults", []), "available"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -154,16 +162,17 @@ def main():
 
     cached_path = DEFI_DIR / "vaults.json"
     try:
-        cached_data = json.loads(cached_path.read_text(encoding="utf-8"))
+        cached_vaults, cached_snapshot_status = load_cached_vault_snapshot(cached_path)
     except (OSError, json.JSONDecodeError) as error:
         print(f"Could not read the cached vault snapshot: {error}", file=sys.stderr)
         return 1
-    diff = compare_addresses(cached_data.get("vaults", []), live)
+    diff = compare_addresses(cached_vaults, live)
     print(json.dumps({
         "source": "https://api.beefy.finance/vaults",
         "source_class": "third_party_live_observation",
         "retrieved_at": timestamp,
         "live_base_vault_count": len(live),
+        "cached_snapshot_status": cached_snapshot_status,
         "vault_changes_requiring_human_review": diff,
         "source_fingerprints": source_results,
         "blocked_sources": [
@@ -173,7 +182,14 @@ def main():
             result["id"] for result in source_results
             if result["status"] in {"changed", "baseline_missing"}
         ],
-        "note": "Read-only report. API presence is not endorsement, audit evidence, or source verification.",
+        "note": (
+            "Read-only report. API presence is not endorsement, audit evidence, or source verification. "
+            + (
+                "No cached vault snapshot is bundled; all live records are candidates without a baseline."
+                if cached_snapshot_status == "not_bundled"
+                else ""
+            )
+        ),
     }, indent=2))
     return 0
 

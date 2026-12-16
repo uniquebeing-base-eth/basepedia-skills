@@ -23,7 +23,7 @@ class BasepediaPluginPackagingTests(unittest.TestCase):
             (
                 ROOT / "skills" / "basepedia",
                 ROOT / "plugin" / "skills" / "basepedia",
-                {"data/tokenized-stocks.json"},
+                {"data/tokenized-stocks.json", "data/defi/vaults.json"},
             ),
             (
                 ROOT / "skills" / "basepedia-growth",
@@ -51,6 +51,14 @@ class BasepediaPluginPackagingTests(unittest.TestCase):
                     (source / relative).read_bytes(),
                     (mirror / relative).read_bytes(),
                 )
+
+    def test_plugin_payload_stays_within_text_cap(self):
+        byte_count = sum(
+            path.stat().st_size
+            for path in (ROOT / "plugin").rglob("*")
+            if path.is_file() and path.suffix != ".png"
+        )
+        self.assertLessEqual(byte_count, 512000)
 
 
 if __name__ == "__main__":

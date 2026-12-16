@@ -341,6 +341,13 @@ def rpc_call(url, method, params):
     return payload["result"]
 
 
+def load_optional_vault_snapshot(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), True
+    except FileNotFoundError:
+        return None, False
+
+
 def check_rpc_presence(contracts):
     errors = []
     counts = {}
@@ -402,7 +409,9 @@ def main():
         protocols = json.loads((registry_dir / "protocols.json").read_text(encoding="utf-8"))
         contracts = json.loads((registry_dir / "contracts.json").read_text(encoding="utf-8"))
         sources = json.loads((registry_dir / "sources.json").read_text(encoding="utf-8"))
-        vaults = json.loads((registry_dir / "vaults.json").read_text(encoding="utf-8"))
+        vaults, has_vault_snapshot = load_optional_vault_snapshot(
+            registry_dir / "vaults.json"
+        )
         discovery = json.loads((registry_dir / "discovery.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         print(f"DeFi registry validation failed: {error}", file=sys.stderr)
@@ -412,16 +421,22 @@ def main():
         protocol.get("id") for protocol in protocols.get("protocols", [])
     }
     errors.extend(validate_source_registry(sources, protocol_ids))
-    errors.extend(validate_vault_snapshot(vaults))
+    if has_vault_snapshot:
+        errors.extend(validate_vault_snapshot(vaults))
     errors.extend(validate_discovery_registry(discovery, protocol_ids))
     if errors:
         print("DeFi registry validation failed:", file=sys.stderr)
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
+    vault_summary = (
+        f"{len(vaults['vaults'])} Beefy observations"
+        if has_vault_snapshot
+        else "Beefy snapshot not bundled"
+    )
     print(
         f"DeFi registry valid ({len(contracts['contracts'])} static contracts, "
-        f"{len(vaults['vaults'])} Beefy observations, {len(protocols['protocols'])} protocols)."
+        f"{vault_summary}, {len(protocols['protocols'])} protocols)."
     )
     if args.check_rpc:
         errors, checked = check_rpc_presence(contracts["contracts"])

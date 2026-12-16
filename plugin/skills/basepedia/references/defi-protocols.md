@@ -4,7 +4,7 @@ The network-scoped DeFi contract registry is in [`data/defi/`](../data/defi/):
 
 - `protocols.json` records coverage status separately for Base Mainnet (`8453`) and Base Sepolia (`84532`).
 - `contracts.json` contains curated, network-specific contract records, supporting roles beyond each protocol's primary contract.
-- `vaults.json` is a dated Beefy API snapshot. It is a changing third-party observation, not an endorsement, audit, or source-verification claim.
+- `vaults.json`, when present, is a dated Beefy API snapshot. The large snapshot is kept in the source repository and omitted from the size-limited plugin package; plugin users should use the documented live API/discovery mechanism instead. It is a third-party observation, not an endorsement, audit, or source-verification claim.
 - `sources.json` records source retrieval policy and fingerprints.
 - `discovery.json` documents how to find dynamic markets, pools, and vaults without treating each instance as a static deployment.
 

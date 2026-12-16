@@ -2,6 +2,7 @@ import json
 import runpy
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -408,6 +409,26 @@ class BasepediaValidationTests(unittest.TestCase):
         )
         self.assertEqual(changed["status_changed"], ["same"])
         self.assertEqual(changed["strategy_changed"], ["same"])
+
+    def test_defi_tools_accept_an_omitted_plugin_vault_snapshot_explicitly(self):
+        validator = runpy.run_path(
+            str(SKILL_ROOT / "scripts" / "validate-defi-registry.py")
+        )
+        refresher = runpy.run_path(
+            str(SKILL_ROOT / "scripts" / "refresh-defi-registry.py")
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            missing_snapshot = Path(directory) / "vaults.json"
+            snapshot, included = validator["load_optional_vault_snapshot"](
+                missing_snapshot
+            )
+            self.assertIsNone(snapshot)
+            self.assertFalse(included)
+            cached_vaults, status = refresher["load_cached_vault_snapshot"](
+                missing_snapshot
+            )
+            self.assertEqual(cached_vaults, [])
+            self.assertEqual(status, "not_bundled")
 
     def test_defi_source_fingerprints_require_human_review_on_change_and_report_blocks(self):
         module = runpy.run_path(
