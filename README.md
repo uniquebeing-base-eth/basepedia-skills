@@ -22,7 +22,7 @@ The repository contains three independently routed skills:
 | [`basepedia-growth`](skills/basepedia-growth/SKILL.md) | Product fit, UX, launch, growth, analytics, monetization, SEO, attribution, and treasury planning |
 | [`basepedia-watch`](skills/basepedia-watch/SKILL.md) | Read-only upstream source checks and reviewable drift reports |
 
-Claude plugin manifests and bounded plugin mirrors are maintained in [`plugin/`](plugin/) and [`plugin-growth/`](plugin-growth/). These are repository packaging directories; their presence does not mean they have been published to a plugin marketplace.
+Claude plugin manifests and bounded plugin mirrors are maintained in [`plugin/`](plugin/) and [`plugin-growth/`](plugin-growth/). The repeated skill files in these folders are intentional distribution mirrors, checked against their source by CI; edit the canonical copies under `skills/`, not the mirrors. The large tokenized-stock snapshot stays in the full Skills CLI package and is omitted from the bounded core plugin mirror. These directories are not evidence that the plugins have been published to a marketplace.
 
 ## What it covers
 
