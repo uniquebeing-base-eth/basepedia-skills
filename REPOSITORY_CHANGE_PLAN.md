@@ -34,6 +34,11 @@ Current status: Phase 3 implementation is active; Phase 2 is complete.
 2. Require human review for addresses, chain parameters, verification, and legal status.
 3. Generate one reviewable PR per watch run.
 
+Status: Implementation active. The watch runner now covers mechanical versus human-review
+categories and generates JSON, Markdown, and bounded PR-description output.
+Completed: All four phases now have implementation artifacts. Remaining work is ongoing
+curation and live upstream review, not a missing phase.
+
 ## Priority order
 
 Live evidence and transaction safety are prerequisites. Contract metadata, narrow routing, and validation come before broad ecosystem or protocol coverage. Ambiguous or security-sensitive facts remain unknown until primary evidence is available.

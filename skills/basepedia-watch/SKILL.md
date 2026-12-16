@@ -48,7 +48,8 @@ Generate a read-only review report:
 ```sh
 python skills/basepedia-watch/watch.py \
   --json /tmp/basepedia-watch.json \
-  --markdown /tmp/basepedia-watch.md
+  --markdown /tmp/basepedia-watch.md \
+  --pr-body /tmp/basepedia-watch-pr.md
 ```
 
 The report only fetches public sources and records HTTP/RPC failures. It does not edit

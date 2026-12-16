@@ -15,8 +15,11 @@ Generate the bounded report before opening a PR:
 ```sh
 python skills/basepedia-watch/watch.py \
   --json /tmp/basepedia-watch.json \
-  --markdown /tmp/basepedia-watch.md
+  --markdown /tmp/basepedia-watch.md \
+  --pr-body /tmp/basepedia-watch-pr.md
 ```
+
+The generated PR body is reviewable and explicitly excludes contract-address or chain-parameter edits.
 
 ## Mechanical updates
 

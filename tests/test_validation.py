@@ -79,6 +79,39 @@ class BasepediaValidationTests(unittest.TestCase):
         self.assertIn("contracts.json", dates)
         self.assertIn("tokens.json", dates)
 
+    def test_watch_marks_human_review_for_sensitive_categories(self):
+        watch_script = SKILL_ROOT.parent / "basepedia-watch" / "watch.py"
+        module = runpy.run_path(str(watch_script))
+        classify = module["classify_change"]
+        self.assertEqual(
+            classify("contract_address", "0x1111111111111111111111111111111111111111"),
+            "human_review",
+        )
+        self.assertEqual(classify("snapshot_timestamp", "2026-12-16"), "mechanical")
+        self.assertEqual(classify("grant_deadline", "2026-12-31"), "human_review")
+
+    def test_watch_pr_body_is_bounded_and_reviewable(self):
+        watch_script = SKILL_ROOT.parent / "basepedia-watch" / "watch.py"
+        module = runpy.run_path(str(watch_script))
+        render = module["render_pr_body"]
+        body = render(
+            {
+                "retrieved_at": "2026-12-16T08:37:50Z",
+                "source_results": [
+                    {
+                        "name": "base_docs",
+                        "url": "https://docs.base.org/llms.txt",
+                        "status": "ok",
+                        "error": None,
+                    }
+                ],
+                "cached_dates": {},
+            }
+        )
+        self.assertIn("Basepedia upstream watch", body)
+        self.assertIn("No contract addresses or chain parameters were changed", body)
+        self.assertIn("Validation", body)
+
     def test_tokenized_stock_fixture_normalization(self):
         module = runpy.run_path(str(SKILL_ROOT / "scripts" / "update-assets.py"))
         normalize = module["normalize_token"]

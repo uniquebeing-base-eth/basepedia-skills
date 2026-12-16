@@ -31,7 +31,37 @@ SOURCES = {
     "agentkit": "https://github.com/coinbase/agentkit",
     "wallet_mcp": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp",
     "x402": "https://docs.cdp.coinbase.com/x402/welcome",
+    "erc8004": "https://eips.ethereum.org/EIPS/eip-8004",
+    "erc8021": "https://docs.base.org/specifications/builder-codes/overview",
+    "coinbase_cdp": "https://docs.cdp.coinbase.com/",
+    "minipay_docs": "https://docs.minipay.xyz/",
 }
+
+SENSITIVE_CHANGE_CATEGORIES = {
+    "contract_address",
+    "chain_id",
+    "source_verification",
+    "proxy_implementation",
+    "grant_deadline",
+    "grant_eligibility",
+    "legal_restriction",
+    "wallet_permissions",
+}
+MECHANICAL_CHANGE_CATEGORIES = {
+    "snapshot_timestamp",
+    "retrieval_timestamp",
+    "pagination_normalization",
+    "https_link_correction",
+}
+
+
+def classify_change(category: str, value: str | None = None) -> str:
+    del value
+    if category in SENSITIVE_CHANGE_CATEGORIES:
+        return "human_review"
+    if category in MECHANICAL_CHANGE_CATEGORIES:
+        return "mechanical"
+    return "human_review"
 
 
 def utc_now() -> str:
@@ -173,10 +203,47 @@ def render_markdown(report: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def render_pr_body(report: dict) -> str:
+    blocked = [
+        result["name"]
+        for result in report["source_results"]
+        if result["status"] in {"blocked", "review"}
+    ]
+    blocked_text = ", ".join(f"`{name}`" for name in blocked) if blocked else "None"
+    return "\n".join(
+        [
+            "# Basepedia upstream watch",
+            "",
+            f"- Retrieved: `{report['retrieved_at']}`",
+            "- Mode: read-only",
+            "- Blocked or review sources: " + blocked_text,
+            "- No contract addresses or chain parameters were changed",
+            "- No private keys or API secrets were accepted",
+            "",
+            "## Review",
+            "",
+            "Review only the source and snapshot differences listed in this run.",
+            "Contract, bytecode, verification, grant, legal, and wallet-permission changes require human approval.",
+            "",
+            "## Validation",
+            "",
+            "Run:",
+            "",
+            "```sh",
+            "python skills/basepedia/scripts/validate-sources.py",
+            "python skills/basepedia/scripts/validate-contracts.py",
+            "python skills/basepedia/scripts/validate-markdown.py",
+            "python -m unittest discover -s tests -p 'test_*.py'",
+            "```",
+        ]
+    ) + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", type=Path, help="write machine-readable report")
     parser.add_argument("--markdown", type=Path, help="write reviewable Markdown report")
+    parser.add_argument("--pr-body", type=Path, help="write a bounded PR description")
     args = parser.parse_args()
 
     retrieved_at = utc_now()
@@ -192,6 +259,11 @@ def main() -> int:
             "chain_parameters_auto_updated": False,
             "private_keys_accepted": False,
         },
+        "change_policy": {
+            "mechanical_categories": sorted(MECHANICAL_CHANGE_CATEGORIES),
+            "human_review_categories": sorted(SENSITIVE_CHANGE_CATEGORIES),
+        },
+        "pr_title": "docs: refresh Basepedia upstream watch snapshot",
     }
 
     if args.json:
@@ -200,6 +272,9 @@ def main() -> int:
     if args.markdown:
         args.markdown.parent.mkdir(parents=True, exist_ok=True)
         args.markdown.write_text(render_markdown(report), encoding="utf-8")
+    if args.pr_body:
+        args.pr_body.parent.mkdir(parents=True, exist_ok=True)
+        args.pr_body.write_text(render_pr_body(report), encoding="utf-8")
 
     print(json.dumps(report, indent=2))
     return 0
