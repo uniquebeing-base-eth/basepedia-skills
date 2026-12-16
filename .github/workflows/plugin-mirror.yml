@@ -11,6 +11,9 @@ permissions:
 jobs:
   mirror:
     runs-on: ubuntu-latest
+    env:
+      SKILL: ${{ matrix.skill }}
+      PLUGIN: ${{ matrix.plugin }}
     strategy:
       fail-fast: false
       matrix:
@@ -20,7 +23,7 @@ jobs:
           - skill: basepedia-growth
             plugin: plugin-growth
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Verify skill mirror
         shell: bash
         run: |
