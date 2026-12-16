@@ -1,0 +1,72 @@
+{
+  "updated_at": "2026-12-16",
+  "directory_source": "https://www.base.org/ecosystem",
+  "disclaimer": "Third-party projects are independent; directory inclusion is not a Base endorsement. Addresses are intentionally omitted until deployment and source evidence are curated.",
+  "protocols": [
+    {
+      "name": "Aerodrome",
+      "category": "DEX and liquidity",
+      "website": "https://aerodrome.finance",
+      "documentation": "https://aerodrome.finance/docs",
+      "github": null,
+      "contracts": [],
+      "contract_status": "not_curated",
+      "sources": [
+        "https://www.base.org/ecosystem",
+        "https://aerodrome.finance/docs"
+      ]
+    },
+    {
+      "name": "Uniswap",
+      "category": "DEX",
+      "website": "https://uniswap.org",
+      "documentation": "https://docs.uniswap.org/",
+      "github": "https://github.com/Uniswap",
+      "contracts": [],
+      "contract_status": "not_curated",
+      "sources": [
+        "https://www.base.org/ecosystem",
+        "https://docs.uniswap.org/"
+      ]
+    },
+    {
+      "name": "Aave",
+      "category": "lending",
+      "website": "https://aave.com",
+      "documentation": "https://aave.com/docs",
+      "github": "https://github.com/aave",
+      "contracts": [],
+      "contract_status": "not_curated",
+      "sources": [
+        "https://www.base.org/ecosystem",
+        "https://aave.com/docs"
+      ]
+    },
+    {
+      "name": "Morpho",
+      "category": "lending and vaults",
+      "website": "https://morpho.org",
+      "documentation": "https://docs.morpho.org/",
+      "github": "https://github.com/morpho-org",
+      "contracts": [],
+      "contract_status": "not_curated",
+      "sources": [
+        "https://www.base.org/ecosystem",
+        "https://docs.morpho.org/"
+      ]
+    },
+    {
+      "name": "Compound",
+      "category": "lending",
+      "website": "https://compound.finance",
+      "documentation": "https://docs.compound.finance/",
+      "github": "https://github.com/compound-finance",
+      "contracts": [],
+      "contract_status": "not_curated",
+      "sources": [
+        "https://www.base.org/ecosystem",
+        "https://docs.compound.finance/"
+      ]
+    }
+  ]
+}
