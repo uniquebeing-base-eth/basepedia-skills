@@ -36,6 +36,7 @@ Help developers build safely and accurately on Base. Use the smallest relevant r
 | Documentation drift or upstream watch | Load `../basepedia-watch/SKILL.md` |
 | Base status or announcements | [news.md](references/news.md), then `data/news.json` |
 | Live source, API, RPC, or explorer lookup | [live-data-sources.md](references/live-data-sources.md) |
+| Official Base/CDP source collection or crawl status | [official-source-registry.md](references/official-source-registry.md), then `data/official-sources.json` |
 | Security review | [security-and-audit.md](references/security-and-audit.md) |
 
 ## Operating rules

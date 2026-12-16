@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 DATASETS = {
+    "official-sources.json": ("sources", "source_url"),
     "contracts.json": ("contracts", "source_url"),
     "tokens.json": ("tokens", "sources"),
     "tokenized-stocks.json": ("tokens", "source_urls"),

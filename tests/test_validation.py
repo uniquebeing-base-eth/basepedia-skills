@@ -112,6 +112,38 @@ class BasepediaValidationTests(unittest.TestCase):
         self.assertIn("No contract addresses or chain parameters were changed", body)
         self.assertIn("Validation", body)
 
+    def test_official_source_registry_is_complete(self):
+        registry = json.loads(
+            (SKILL_ROOT / "data" / "official-sources.json").read_text()
+        )
+        self.assertEqual(registry["authority"], "official_base_or_coinbase_sources")
+        by_id = {record["id"]: record for record in registry["sources"]}
+        for required in (
+            "base_docs",
+            "base_org",
+            "base_builders",
+            "base_skills_repo",
+            "base_contract_repo",
+            "base_contract_deployments",
+            "base_specs",
+            "cdp_docs",
+            "cdp_x402",
+        ):
+            self.assertIn(required, by_id)
+        for record in registry["sources"]:
+            self.assertTrue(record["source_url"].startswith("https://"))
+            self.assertIn(record["authority"], {"official", "official_retrieval_blocked"})
+            self.assertIn(record["authentication"], {"none", "github_public", "unknown"})
+            self.assertIn("last_checked", record)
+
+    def test_official_docs_crawler_has_no_secret_or_transaction_actions(self):
+        script = SKILL_ROOT / "scripts" / "crawl-official-sources.py"
+        self.assertTrue(script.exists())
+        text = script.read_text()
+        self.assertNotIn("PRIVATE_KEY", text)
+        self.assertNotIn("eth_sendRawTransaction", text)
+        self.assertNotIn("API_KEY=", text)
+
     def test_tokenized_stock_fixture_normalization(self):
         module = runpy.run_path(str(SKILL_ROOT / "scripts" / "update-assets.py"))
         normalize = module["normalize_token"]

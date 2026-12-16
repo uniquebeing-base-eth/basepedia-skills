@@ -5,6 +5,7 @@
 - Added a read-only upstream-watch runner that reports source reachability, RPC chain ID,
   cached snapshot dates, and blocked/blocked-by-review states without changing contracts or chain data.
 - Added bounded watch PR-description output and explicit mechanical/human-review change categories.
+- Added an official source registry and read-only crawler for Base and CDP primary sources.
 
 - Expanded operational builder coverage for OP Stack behavior, DeFi integrations, NFT and identity tooling,
   subgraphs/indexers, migration, observability, and transaction workflows.

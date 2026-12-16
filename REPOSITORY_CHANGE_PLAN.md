@@ -39,6 +39,10 @@ categories and generates JSON, Markdown, and bounded PR-description output.
 Completed: All four phases now have implementation artifacts. Remaining work is ongoing
 curation and live upstream review, not a missing phase.
 
+Official-source collection: A structured registry and read-only crawler now index the
+official Base/CDP starting collection, record retrieval and cache metadata, and explicitly
+retain blocked or 404 URLs for human review.
+
 ## Priority order
 
 Live evidence and transaction safety are prerequisites. Contract metadata, narrow routing, and validation come before broad ecosystem or protocol coverage. Ambiguous or security-sensitive facts remain unknown until primary evidence is available.

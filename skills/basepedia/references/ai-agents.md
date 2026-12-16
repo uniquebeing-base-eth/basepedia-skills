@@ -5,6 +5,12 @@ Use the [Base resources for AI agents](https://docs.base.org/get-started/resourc
 ## Building blocks
 
 - **AgentKit:** Coinbase's open-source toolkit for agentic applications. Start at the [AgentKit repository](https://github.com/coinbase/agentkit) and follow its current documentation and network support matrix. Do not assume SDK APIs from older tutorials remain current.
+
+The historical CDP URL `https://docs.cdp.coinbase.com/agent-kit/docs/welcome` currently
+returns 404. Do not present it as a live AgentKit route. Resolve current CDP AgentKit,
+Wallet MCP, SDK, and x402 paths from the official
+[CDP documentation index](https://docs.cdp.coinbase.com/llms.txt) and the official
+[x402 overview](https://docs.cdp.coinbase.com/x402/welcome.md).
 - **Payments / x402:** Base documents [accepting micropayments](https://docs.base.org/build-on-base/accept-payments/accept-micropayments) and [paying per API request](https://docs.base.org/build-on-base/accept-payments/pay-per-api-request). The pay-per-request demo currently describes Base Sepolia test USDC; production flows have distinct requirements. Check current [CDP x402 documentation](https://docs.cdp.coinbase.com/x402/welcome) before implementing.
 - **Agent identity:** [ERC-8004](https://eips.ethereum.org/EIPS/eip-8004) is an Ethereum standard proposal for agent identity/reputation registries. Verify current proposal status, Base deployment addresses, and official registration procedures before asserting a live Base deployment.
 - **Wallets and smart accounts:** select an official wallet/provider implementation and confirm Base chain support, key custody, account recovery, signing model, sponsorship policy, and spending limits. For Coinbase Developer Platform Wallets, start with the [non-custodial wallet overview](https://docs.cdp.coinbase.com/wallets/non-custodial-wallets/overview) and its current [smart-account documentation](https://docs.cdp.coinbase.com/wallets/using-wallets/smart-accounts). A server-side autonomous wallet is not safe merely because it is controlled by an agent framework.
