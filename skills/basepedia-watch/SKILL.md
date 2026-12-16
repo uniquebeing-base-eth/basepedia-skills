@@ -42,3 +42,14 @@ python skills/basepedia/scripts/validate-contracts.py
 python skills/basepedia/scripts/validate-markdown.py
 python -m unittest discover -s tests -p 'test_*.py'
 ```
+
+Generate a read-only review report:
+
+```sh
+python skills/basepedia-watch/watch.py \
+  --json /tmp/basepedia-watch.json \
+  --markdown /tmp/basepedia-watch.md
+```
+
+The report only fetches public sources and records HTTP/RPC failures. It does not edit
+contracts, JSON snapshots, chain parameters, or transaction state.

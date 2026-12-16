@@ -24,6 +24,10 @@ narrow routing.
 2. Add `skills/basepedia-watch/` for upstream and drift review.
 3. Keep MiniPay references under Celo-only routing.
 
+Progress: `basepedia-growth` and `basepedia-watch` exist, with watch now providing a
+read-only JSON/Markdown source report and explicit blocked/review states.
+Current status: Phase 3 implementation is active; Phase 2 is complete.
+
 ## Phase 4: maintenance automation
 
 1. Add mechanical live checks for docs, RPC, status, DefiLlama, explorers, and official APIs.

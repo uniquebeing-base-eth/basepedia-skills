@@ -54,6 +54,31 @@ class BasepediaValidationTests(unittest.TestCase):
             self.assertIn("base_deployment_status", record)
             self.assertTrue(record["sources"])
 
+    def test_watch_report_is_bounded_and_never_contains_contract_mutation_commands(self):
+        watch_script = SKILL_ROOT.parent / "basepedia-watch" / "watch.py"
+        self.assertTrue(watch_script.exists())
+        text = watch_script.read_text()
+        self.assertIn("chain_id", text)
+        self.assertIn("blocked", text)
+        self.assertNotIn("eth_sendRawTransaction", text)
+        self.assertNotIn("PRIVATE_KEY", text)
+
+    def test_watch_report_normalizes_results(self):
+        watch_script = SKILL_ROOT.parent / "basepedia-watch" / "watch.py"
+        module = runpy.run_path(str(watch_script))
+        normalize = module["normalize_http_result"]
+        ok = normalize("Base docs", "https://docs.base.org/llms.txt", 200, None)
+        blocked = normalize("Base docs", "https://docs.base.org/llms.txt", None, "timeout")
+        self.assertEqual(ok["status"], "ok")
+        self.assertEqual(blocked["status"], "blocked")
+
+    def test_watch_cache_dates_read_basepedia_data(self):
+        watch_script = SKILL_ROOT.parent / "basepedia-watch" / "watch.py"
+        module = runpy.run_path(str(watch_script))
+        dates = module["cache_dates"]()
+        self.assertIn("contracts.json", dates)
+        self.assertIn("tokens.json", dates)
+
     def test_tokenized_stock_fixture_normalization(self):
         module = runpy.run_path(str(SKILL_ROOT / "scripts" / "update-assets.py"))
         normalize = module["normalize_token"]

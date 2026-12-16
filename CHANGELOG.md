@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a read-only upstream-watch runner that reports source reachability, RPC chain ID,
+  cached snapshot dates, and blocked/blocked-by-review states without changing contracts or chain data.
+
 - Expanded operational builder coverage for OP Stack behavior, DeFi integrations, NFT and identity tooling,
   subgraphs/indexers, migration, observability, and transaction workflows.
 - Added Base deployment metadata and consistency validation for protocol records.

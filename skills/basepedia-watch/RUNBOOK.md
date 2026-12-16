@@ -10,6 +10,14 @@
 6. Mark blocked sources explicitly.
 7. Open one PR containing the diff and test output.
 
+Generate the bounded report before opening a PR:
+
+```sh
+python skills/basepedia-watch/watch.py \
+  --json /tmp/basepedia-watch.json \
+  --markdown /tmp/basepedia-watch.md
+```
+
 ## Mechanical updates
 
 Allowed without separate review only when the source is unambiguous:
