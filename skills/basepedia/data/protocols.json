@@ -1,5 +1,6 @@
 {
   "updated_at": "2026-12-16",
+  "retrieved_at": "2026-12-16T08:32:18Z",
   "directory_source": "https://www.base.org/ecosystem",
   "disclaimer": "Third-party projects are independent; directory inclusion is not a Base endorsement. Addresses are intentionally omitted until deployment and source evidence are curated.",
   "protocols": [
@@ -11,6 +12,8 @@
       "github": null,
       "contracts": [],
       "contract_status": "not_curated",
+      "base_chain_id": 8453,
+      "base_deployment_status": "unconfirmed_requires_primary_source",
       "sources": [
         "https://www.base.org/ecosystem",
         "https://aerodrome.finance/docs"
@@ -24,6 +27,8 @@
       "github": "https://github.com/Uniswap",
       "contracts": [],
       "contract_status": "not_curated",
+      "base_chain_id": 8453,
+      "base_deployment_status": "unconfirmed_requires_primary_source",
       "sources": [
         "https://www.base.org/ecosystem",
         "https://docs.uniswap.org/"
@@ -37,6 +42,8 @@
       "github": "https://github.com/aave",
       "contracts": [],
       "contract_status": "not_curated",
+      "base_chain_id": 8453,
+      "base_deployment_status": "unconfirmed_requires_primary_source",
       "sources": [
         "https://www.base.org/ecosystem",
         "https://aave.com/docs"
@@ -50,6 +57,8 @@
       "github": "https://github.com/morpho-org",
       "contracts": [],
       "contract_status": "not_curated",
+      "base_chain_id": 8453,
+      "base_deployment_status": "unconfirmed_requires_primary_source",
       "sources": [
         "https://www.base.org/ecosystem",
         "https://docs.morpho.org/"
@@ -63,6 +72,8 @@
       "github": "https://github.com/compound-finance",
       "contracts": [],
       "contract_status": "not_curated",
+      "base_chain_id": 8453,
+      "base_deployment_status": "unconfirmed_requires_primary_source",
       "sources": [
         "https://www.base.org/ecosystem",
         "https://docs.compound.finance/"

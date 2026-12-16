@@ -51,6 +51,8 @@ Base uses Builder Codes for transaction attribution. Follow the [official Builde
 4. Verify source code separately using the explorer's current verifier workflow.
 5. Promote to Mainnet only after testing with production settings and keys secured.
 
+Every deployment and transaction promotion should pass testnet integration tests, chain-ID checks: simulate transactions, require human approval for mainnet, and maintain a separately documented source-code verification step.
+
 An explorer listing proves neither contract safety nor verified source code. Record the network, chain ID, address, deployment transaction, source URL, and source-code verification result separately.
 
 ## Account abstraction and sponsorship

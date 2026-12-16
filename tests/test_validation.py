@@ -47,6 +47,13 @@ class BasepediaValidationTests(unittest.TestCase):
         self.assertNotIn("PRIVATE_KEY", text)
         self.assertNotIn("API_KEY=", text)
 
+    def test_protocols_require_base_deployment_metadata(self):
+        data = json.loads((SKILL_ROOT / "data" / "protocols.json").read_text())
+        self.assertEqual(data["protocols"][0]["base_chain_id"], 8453)
+        for record in data["protocols"]:
+            self.assertIn("base_deployment_status", record)
+            self.assertTrue(record["sources"])
+
     def test_tokenized_stock_fixture_normalization(self):
         module = runpy.run_path(str(SKILL_ROOT / "scripts" / "update-assets.py"))
         normalize = module["normalize_token"]
@@ -61,6 +68,29 @@ class BasepediaValidationTests(unittest.TestCase):
         )
         self.assertEqual(record["token_symbol"], "TESTc")
         self.assertEqual(record["source_code_verification_status"], "not_asserted_by_api")
+
+    def test_narrow_routing_targets_exist(self):
+        skill = (SKILL_ROOT / "SKILL.md").read_text()
+        targets = (
+            "references/developer-guide.md",
+            "references/contracts.md",
+            "references/defi-protocols.md",
+            "references/stablecoins-and-ramps.md",
+            "references/ai-agents.md",
+            "references/agent-wallet-security.md",
+            "references/governance.md",
+            "references/minipay.md",
+            "references/security-and-audit.md",
+        )
+        for target in targets:
+            self.assertIn(target, skill)
+            self.assertTrue((SKILL_ROOT / target).exists(), target)
+
+    def test_operational_references_cover_l2_and_migration(self):
+        developer = (SKILL_ROOT / "references" / "developer-guide.md").read_text()
+        defi = (SKILL_ROOT / "references" / "defi-protocols.md").read_text()
+        for required in ("testnet", "source-code", "human approval", "simulate"):
+            self.assertIn(required.lower(), (developer + defi).lower())
 
 
 if __name__ == "__main__":

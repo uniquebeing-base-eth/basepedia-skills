@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Expanded operational builder coverage for OP Stack behavior, DeFi integrations, NFT and identity tooling,
+  subgraphs/indexers, migration, observability, and transaction workflows.
+- Added Base deployment metadata and consistency validation for protocol records.
+- Added read-only Base Mainnet/Sepolia RPC, Basescan, and Blockscout live-source targets.
+
 - Added narrow task routing for builders, contracts, DeFi, stablecoins, funding, agents, governance, growth, watch, and security.
 - Added machine-readable OP Stack, stablecoin, and token contract records with explicit evidence fields.
 - Added JSON schemas and contract, source, duplicate, ticker, Markdown, and chain validation.

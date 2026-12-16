@@ -88,6 +88,19 @@ def main() -> int:
         if filename in {"tokens.json", "tokenized-stocks.json"} and data.get("chain_id") != 8453:
             errors.append(f"{filename}: chain_id must be 8453")
 
+    protocols_path = SKILL_ROOT / "data" / "protocols.json"
+    try:
+        protocols = json.loads(protocols_path.read_text(encoding="utf-8"))
+        for index, record in enumerate(protocols.get("protocols", [])):
+            if record.get("base_chain_id") != 8453:
+                errors.append(f"protocols.json (record {index}): base_chain_id must be 8453")
+            if not record.get("base_deployment_status"):
+                errors.append(f"protocols.json (record {index}): missing base_deployment_status")
+            if not isinstance(record.get("contracts"), list):
+                errors.append(f"protocols.json (record {index}): contracts must be an array")
+    except (OSError, json.JSONDecodeError) as error:
+        errors.append(f"protocols.json: {error}")
+
     if errors:
         print("Source validation failed:", file=sys.stderr)
         for error in errors:

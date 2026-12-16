@@ -25,3 +25,5 @@ Before writing an integration:
 5. Treat rates, TVL, vault availability, and markets as live data, not static guarantees.
 
 Future curation should cover DEXs, lending, yield and vaults, stablecoins, derivatives, prediction markets, bridges, liquid staking, and RWA using primary protocol sources.
+
+Use [DeFi integration patterns](defi-integrations.md) for quotes, slippage, approvals, rewards, liquidity, and bridge safety.

@@ -18,7 +18,7 @@ Help developers build safely and accurately on Base. Use the smallest relevant r
 |---|---|
 | Builder setup | [developer-guide.md](references/developer-guide.md), then [network-info.md](references/network-info.md) |
 | Contract lookup or verification | [contracts.md](references/contracts.md), then `data/contracts.json` and `data/tokens.json` |
-| DeFi integrations | [defi-protocols.md](references/defi-protocols.md), then `data/protocols.json` |
+| DeFi integrations | [defi-protocols.md](references/defi-protocols.md), [defi-integrations.md](references/defi-integrations.md), then `data/protocols.json` |
 | Stablecoins or fiat ramps | [stablecoins-and-ramps.md](references/stablecoins-and-ramps.md), then [contracts.md](references/contracts.md) |
 | Tokenized stocks | [tokenized-stocks.md](references/tokenized-stocks.md), then `data/tokenized-stocks.json` |
 | Ecosystem discovery | [ecosystem.md](references/ecosystem.md), then `data/ecosystem.json` |
@@ -26,6 +26,11 @@ Help developers build safely and accurately on Base. Use the smallest relevant r
 | AI agents, AgentKit, Wallet MCP, ERC-8004, x402 | [ai-agents.md](references/ai-agents.md) |
 | Agent security or transaction signing | [agent-wallet-security.md](references/agent-wallet-security.md), then [ai-agents.md](references/ai-agents.md) |
 | Governance or delegation | [governance.md](references/governance.md) |
+| L2/OP Stack behavior | [op-stack-l2.md](references/op-stack-l2.md) |
+| Migration to/from Base-compatible chains | [migration.md](references/migration.md) |
+| NFT, creator, identity, or registries | [nft-and-identity.md](references/nft-and-identity.md) |
+| Subgraphs, indexers, logs, or RPC scaling | [indexers-and-observability.md](references/indexers-and-observability.md) |
+| Transaction planning or signing | [transaction-workflows.md](references/transaction-workflows.md), then [agent-wallet-security.md](references/agent-wallet-security.md) |
 | MiniPay/Celo (not Base-native) | [minipay.md](references/minipay.md) |
 | Growth, launch, SEO, incentives | Load `../basepedia-growth/SKILL.md` |
 | Documentation drift or upstream watch | Load `../basepedia-watch/SKILL.md` |

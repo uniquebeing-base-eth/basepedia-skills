@@ -15,6 +15,10 @@ SOURCES = {
     "defillama_chains": "https://api.llama.fi/v2/chains",
     "status": "https://status.base.org/",
     "tokenized_stocks": "https://api.coinbase.com/v1/tokenized-stocks?page_size=500",
+    "base_mainnet_rpc": "https://mainnet.base.org",
+    "base_sepolia_rpc": "https://sepolia.base.org",
+    "basescan_api": "https://api.basescan.org/",
+    "blockscout_api": "https://base.blockscout.com/api",
 }
 
 

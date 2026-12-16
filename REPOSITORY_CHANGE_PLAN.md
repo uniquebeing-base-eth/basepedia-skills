@@ -14,6 +14,10 @@
 2. Add stablecoin, DeFi, NFT, indexer, paymaster, migration, and observability checklists.
 3. Improve deployment and verification examples.
 
+Progress: Base-specific OP Stack, DeFi, NFT/identity, indexer/observability, migration,
+and transaction-workflow references are now separate from the core skill and loaded through
+narrow routing.
+
 ## Phase 3: companion skills
 
 1. Add `skills/basepedia-growth/` for Base-specific growth work.
